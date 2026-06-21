@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>com.comedor</groupId>
+    <artifactId>ComedorApp</artifactId>
+    <version>1.0.0</version>
+    <packaging>jar</packaging>
+
+    <properties>
+        <maven.compiler.source>17</maven.compiler.source>
+        <maven.compiler.target>17</maven.compiler.target>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <javafx.version>17.0.9</javafx.version>
+        <!-- Usado por exec-maven-plugin en modo "java" (exec:java) -->
+        <exec.mainClass>com.comedor.vmce.VMCE</exec.mainClass>
+    </properties>
+
+    <dependencies>
+        <dependency>
+            <groupId>org.openjfx</groupId>
+            <artifactId>javafx-controls</artifactId>
+            <version>${javafx.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.openjfx</groupId>
+            <artifactId>javafx-fxml</artifactId>
+            <version>${javafx.version}</version>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <finalName>ComedorApp</finalName>
+        <plugins>
+            <!-- Plugin para ejecutar la app de JavaFX facilmente: mvn javafx:run -->
+            <plugin>
+                <groupId>org.openjfx</groupId>
+                <artifactId>javafx-maven-plugin</artifactId>
+                <version>0.0.8</version>
+                <configuration>
+                    <mainClass>com.comedor.vmce.VMCEmain</mainClass>
+                </configuration>
+            </plugin>
+
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.11.0</version>
+                <configuration>
+                    <release>17</release>
+                </configuration>
+            </plugin>
+
+            <!--
+                exec-maven-plugin configurado en modo "java" (goal exec:java),
+                que es el que invoca NetBeans por defecto al presionar "Run" (F6)
+                en muchos proyectos Maven simples.
+                A diferencia de exec:exec (que lanza un proceso de sistema operativo
+                aparte y exige que el main devuelva void de forma muy estricta),
+                exec:java ejecuta el main directamente dentro del proceso de Maven
+                con el classpath del proyecto, y SÍ soporta lanzar una clase que
+                extiende javafx.application.Application sin problema.
+            -->
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>exec-maven-plugin</artifactId>
+                <version>3.5.1</version>
+                <configuration>
+                    <mainClass>com.comedor.vmce.VMCEmain</mainClass>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+</project>

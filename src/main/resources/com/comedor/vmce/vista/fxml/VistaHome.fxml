@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane prefHeight="400.0" prefWidth="800.0" styleClass="fondo-home"
+            xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.comedor.vmce.controladorvista.HomeControlV">
+
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="15" styleClass="barra-superior">
+            <padding>
+                <Insets top="14" bottom="14" left="22" right="22" />
+            </padding>
+            <Label text="🍽 Panel de Gestión del Comedor" styleClass="titulo-barra" />
+            <Label fx:id="lblUsuarioConectado" styleClass="usuario-conectado" HBox.hgrow="ALWAYS" />
+            <Button text="Proyectar Menú 📺" styleClass="boton-secundario" onAction="#onAbrirVistaMenu" />
+            <Button text="Cerrar sesión" styleClass="boton-peligro" onAction="#onCerrarSesion" />
+        </HBox>
+    </top>
+
+    <center>
+        <HBox spacing="18">
+            <padding>
+                <Insets top="18" bottom="18" left="22" right="22" />
+            </padding>
+
+            <!-- Columna izquierda: todos los platos (CRUD) -->
+            <VBox spacing="10" prefWidth="560" styleClass="panel-seccion">
+                <padding><Insets top="16" bottom="16" left="16" right="16"/></padding>
+
+                <HBox alignment="CENTER_LEFT" spacing="10">
+                    <Label text="Platos registrados" styleClass="subtitulo-seccion" />
+                    <Button text="+ Nuevo plato" styleClass="boton-primario" onAction="#onNuevoPlato" />
+                </HBox>
+
+                <TableView fx:id="tablaPlatos" prefHeight="430">
+                    <columns>
+                        <TableColumn fx:id="colCodigo" text="Código" prefWidth="70" />
+                        <TableColumn fx:id="colNombre" text="Nombre" prefWidth="160" />
+                        <TableColumn fx:id="colDescripcion" text="Descripción" prefWidth="220" />
+                        <TableColumn fx:id="colPrecio" text="Precio" prefWidth="80" />
+                    </columns>
+                </TableView>
+
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <Button text="✏ Editar" styleClass="boton-secundario" onAction="#onEditarPlato" />
+                    <Button text="🗑 Eliminar" styleClass="boton-peligro" onAction="#onEliminarPlato" />
+                    <Button text="➡ Agregar al menú" styleClass="boton-exito" onAction="#onAgregarAlMenu" />
+                </HBox>
+
+                <Label fx:id="lblMensajeHome" styleClass="mensaje-error" wrapText="true" />
+            </VBox>
+
+            <!-- Columna derecha: platos en el menú público -->
+            <VBox spacing="10" prefWidth="480" styleClass="panel-seccion">
+                <padding><Insets top="16" bottom="16" left="16" right="16"/></padding>
+
+                <Label text="Platos visibles en el Menú público" styleClass="subtitulo-seccion" />
+                <Label text="Solo lo que está aquí se proyectará en pantalla." styleClass="texto-ayuda" wrapText="true"/>
+
+                <TableView fx:id="tablaMenu" prefHeight="430">
+                    <columns>
+                        <TableColumn fx:id="colCodigoMenu" text="Código" prefWidth="70" />
+                        <TableColumn fx:id="colNombreMenu" text="Nombre" prefWidth="170" />
+                        <TableColumn fx:id="colPrecioMenu" text="Precio" prefWidth="90" />
+                    </columns>
+                </TableView>
+
+                <Button text="⬅ Quitar del menú" styleClass="boton-peligro" onAction="#onQuitarDelMenu" />
+            </VBox>
+
+        </HBox>
+    </center>
+</BorderPane>

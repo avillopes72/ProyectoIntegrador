@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane prefHeight="400.0" prefWidth="800.0" styleClass="fondo-menu-publico"
+            xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.comedor.vmce.controladorvista.MenuControlV">
+
+    <top>
+        <VBox alignment="CENTER" spacing="6" styleClass="encabezado-menu">
+            <padding>
+                <Insets top="30" bottom="24" left="20" right="20" />
+            </padding>
+            <Label text="🍽 MENÚ DEL COMEDOR" styleClass="titulo-menu-publico" />
+            <Label fx:id="lblFecha" styleClass="subtitulo-menu-publico" />
+        </VBox>
+    </top>
+
+    <center>
+        <ScrollPane fitToWidth="true" styleClass="scroll-menu">
+            <FlowPane fx:id="contenedorPlatos" alignment="CENTER" hgap="26" vgap="26" styleClass="contenedor-platos">
+                <padding>
+                    <Insets top="30" bottom="40" left="40" right="40" />
+                </padding>
+            </FlowPane>
+        </ScrollPane>
+    </center>
+
+    <bottom>
+        <Label text="Presione ESC para salir de pantalla completa" styleClass="pie-menu-publico" />
+    </bottom>
+
+</BorderPane>
